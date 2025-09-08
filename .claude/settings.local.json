@@ -4,7 +4,8 @@
       "mcp__serena__list_dir",
       "mcp__serena__activate_project",
       "Bash(md-tree:*)",
-      "Bash(tree:*)"
+      "Bash(tree:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": [],
     "ask": []
