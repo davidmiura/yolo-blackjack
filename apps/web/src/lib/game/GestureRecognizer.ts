@@ -344,7 +344,7 @@ export class GestureRecognizer {
       this.dispatchGestureEvent(swipeGesture);
     }
     
-    if (this.callbacks.onGestureEnd) {
+    if (this.callbacks.onGestureEnd && swipeGesture) {
       this.callbacks.onGestureEnd(swipeGesture);
     }
   }

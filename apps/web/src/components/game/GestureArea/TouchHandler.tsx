@@ -8,7 +8,7 @@
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import type { TouchHandlerConfig, ControlPreferences, SwipeGesture } from '@environmental-blackjack/shared';
+import type { TouchHandlerConfig } from '@environmental-blackjack/shared';
 
 /**
  * Props for TouchHandler component
@@ -69,6 +69,24 @@ export const TouchHandler: React.FC<TouchHandlerProps> = ({
   const discardButtonRef = useRef<HTMLButtonElement>(null);
 
   /**
+   * Announce messages to screen readers
+   */
+  const announceToScreenReader = useCallback((message: string) => {
+    const announcement = document.createElement('div');
+    announcement.setAttribute('aria-live', 'polite');
+    announcement.setAttribute('aria-atomic', 'true');
+    announcement.className = 'sr-only';
+    announcement.textContent = message;
+    
+    document.body.appendChild(announcement);
+    
+    // Remove after announcement
+    setTimeout(() => {
+      document.body.removeChild(announcement);
+    }, 1000);
+  }, []);
+
+  /**
    * Execute action with feedback and accessibility announcements
    */
   const executeAction = useCallback((action: ActionType) => {
@@ -95,7 +113,7 @@ export const TouchHandler: React.FC<TouchHandlerProps> = ({
         }
         break;
     }
-  }, [enabled, onDraw, onDiscard, config.ariaLabels]);
+  }, [enabled, onDraw, onDiscard, config.ariaLabels, announceToScreenReader]);
 
   /**
    * Handle keyboard navigation and actions
@@ -148,24 +166,6 @@ export const TouchHandler: React.FC<TouchHandlerProps> = ({
    */
   const handleButtonBlur = useCallback(() => {
     setFocusedAction(null);
-  }, []);
-
-  /**
-   * Announce messages to screen readers
-   */
-  const announceToScreenReader = useCallback((message: string) => {
-    const announcement = document.createElement('div');
-    announcement.setAttribute('aria-live', 'polite');
-    announcement.setAttribute('aria-atomic', 'true');
-    announcement.className = 'sr-only';
-    announcement.textContent = message;
-    
-    document.body.appendChild(announcement);
-    
-    // Remove after announcement
-    setTimeout(() => {
-      document.body.removeChild(announcement);
-    }, 1000);
   }, []);
 
   /**

@@ -339,7 +339,7 @@ export interface TouchHandlerConfig {
 
 export interface ControlPreferences {
   /** Primary input method */
-  primaryInput: 'touch' | 'mouse' | 'keyboard';
+  primaryInput: 'touch' | 'mouse' | 'trackpad' | 'keyboard';
   /** Gesture sensitivity level */
   gestureSensitivity: 'low' | 'medium' | 'high';
   /** Enable haptic feedback */

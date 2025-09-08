@@ -73,7 +73,7 @@ export const GestureArea: React.FC<GestureAreaProps> = ({
   /**
    * Handle swipe down gesture for drawing cards
    */
-  const handleSwipeDown = useCallback((gesture: SwipeGesture) => {
+  const handleSwipeDown = useCallback((_gesture: SwipeGesture) => {
     if (!enabled || !onDrawCard) return;
     onDrawCard();
   }, [enabled, onDrawCard]);
@@ -137,7 +137,8 @@ export const GestureArea: React.FC<GestureAreaProps> = ({
   const showTouchHandler = showAccessibilityControls && (
     !deviceCapabilities.hasTouch || 
     controlPreferences?.primaryInput === 'keyboard' ||
-    controlPreferences?.primaryInput === 'mouse'
+    controlPreferences?.primaryInput === 'mouse' ||
+    controlPreferences?.primaryInput === 'trackpad'
   );
 
   const containerClasses = [
