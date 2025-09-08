@@ -244,3 +244,112 @@ export interface GameEngineConfig {
     maxConcurrentAnimations: number;
   };
 }
+
+// Gesture System Types
+
+export interface GestureEvent {
+  /** Unique gesture event identifier */
+  id: string;
+  /** Type of gesture detected */
+  type: GestureType;
+  /** Gesture data payload */
+  data: GestureData;
+  /** Timestamp when gesture occurred */
+  timestamp: Date;
+  /** Target element that triggered gesture */
+  target?: string;
+  /** Device type that generated gesture */
+  deviceType: DeviceType;
+}
+
+export interface GestureData {
+  /** Starting position coordinates */
+  startPosition: Position;
+  /** Ending position coordinates */
+  endPosition: Position;
+  /** Gesture velocity in pixels/ms */
+  velocity: number;
+  /** Gesture direction in degrees */
+  direction: number;
+  /** Gesture distance in pixels */
+  distance: number;
+  /** Time duration of gesture in ms */
+  duration: number;
+}
+
+export interface Position {
+  /** X coordinate */
+  x: number;
+  /** Y coordinate */
+  y: number;
+}
+
+export interface SwipeGesture {
+  /** Direction of swipe */
+  direction: SwipeDirection;
+  /** Gesture data */
+  data: GestureData;
+  /** Whether gesture meets threshold requirements */
+  isValid: boolean;
+}
+
+export interface GestureConfig {
+  /** Minimum swipe distance threshold */
+  minSwipeDistance: number;
+  /** Maximum gesture recognition time */
+  maxGestureTime: number;
+  /** Minimum swipe velocity */
+  minSwipeVelocity: number;
+  /** Device-specific calibration */
+  deviceCalibration: Record<DeviceType, DeviceCalibration>;
+}
+
+export interface DeviceCalibration {
+  /** Sensitivity multiplier for device */
+  sensitivityMultiplier: number;
+  /** Distance threshold adjustment */
+  distanceThreshold: number;
+  /** Velocity threshold adjustment */
+  velocityThreshold: number;
+}
+
+export interface GestureCallbacks {
+  /** Callback for swipe down (draw card) */
+  onSwipeDown?: (gesture: SwipeGesture) => void;
+  /** Callback for swipe up (discard card) */
+  onSwipeUp?: (gesture: SwipeGesture) => void;
+  /** Callback for gesture start */
+  onGestureStart?: (position: Position) => void;
+  /** Callback for gesture move */
+  onGestureMove?: (position: Position) => void;
+  /** Callback for gesture end */
+  onGestureEnd?: (gesture: SwipeGesture) => void;
+}
+
+export interface TouchHandlerConfig {
+  /** Enable keyboard controls */
+  enableKeyboard: boolean;
+  /** Enable mouse controls */
+  enableMouse: boolean;
+  /** ARIA labels for accessibility */
+  ariaLabels: Record<string, string>;
+  /** Control preference settings */
+  preferences: ControlPreferences;
+}
+
+export interface ControlPreferences {
+  /** Primary input method */
+  primaryInput: 'touch' | 'mouse' | 'keyboard';
+  /** Gesture sensitivity level */
+  gestureSensitivity: 'low' | 'medium' | 'high';
+  /** Enable haptic feedback */
+  enableHaptics: boolean;
+  /** Enable sound feedback */
+  enableSoundFeedback: boolean;
+}
+
+export type GestureType = 'swipe-up' | 'swipe-down' | 'swipe-left' | 'swipe-right' | 'tap' | 'long-press';
+
+export type SwipeDirection = 'up' | 'down' | 'left' | 'right';
+
+export type DeviceType = 'touch' | 'mouse' | 'trackpad' | 'keyboard';
